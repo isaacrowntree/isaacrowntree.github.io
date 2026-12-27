@@ -43,7 +43,7 @@ layout: default
         web work rather than WordPress plugins.
       {%- endcomment -%}
       {%- assign years_shipping = site.time | date: '%Y' | minus: 2002 -%}
-      {{ years_shipping }} years of shipping software — from solo web work in 2002 to a fleet of <em>50+ Cloudflare Workers</em> and an AI-powered travel platform at TripTech / CamperMate today. Currently Head of Tech at TripTech / CamperMate · THL and proprietor of <a href="https://zackdesign.biz">Zack Design</a>, shipping <a href="https://sessionhq.org">SessionHQ</a> — a modern multi-tenant check-in SaaS. Strongest where platform architecture meets AI-in-production: zero-downtime replatforms at the edge, RAG and agentic search tied directly to revenue — and the leadership range to carry both from proposal to board.
+      {{ years_shipping }} years of shipping software — from solo web work in 2002 to a fleet of <em>50+ Cloudflare Workers</em> and an AI-powered travel platform at TripTech / CamperMate today. Currently Head of Tech at TripTech / CamperMate · THL and proprietor of <a href="https://zackdesign.biz">Zack Design</a>, shipping <a href="https://sessionhq.org">SessionHQ</a>, class bookings and check-in for studios in six countries, and <a href="https://getmetothemovies.com">Get me to the movies</a>, a free finder of good cinema seats in 73. Strongest where platform architecture meets AI-in-production: zero-downtime replatforms at the edge, RAG and agentic search tied directly to revenue — and the leadership range to carry both from proposal to board.
     </p>
     <div class="tldr-meta">
       <span>Based in Sydney, AU</span>
@@ -100,10 +100,11 @@ layout: default
           <h3 class="role__title">Proprietor</h3>
           <div class="role__company">Zack Design · Boutique consultancy</div>
           <p class="role__summary">
-            Running Zack Design as a consultancy and product studio, shipping SessionHQ — a multi-tenant check-in SaaS for dance studios and gyms — while maintaining a small roster of consulting clients.
+            Running Zack Design as a consultancy and product studio, shipping SessionHQ (bookings and check-in for studios) and Get me to the movies (good cinema seats, worldwide) while maintaining a small roster of consulting clients.
           </p>
           <ul class="role__bullets">
-            <li><strong>SessionHQ</strong> — flagship SaaS product: Next.js 16 + React 19 on Cloudflare Workers, Supabase, Square payments, 800+ tests</li>
+            <li><strong>SessionHQ</strong> — flagship SaaS product: bookings, passes, payments and check-in, open to studios in six countries. Next.js 16 + React 19 on Cloudflare Workers, Supabase, Square and Stripe</li>
+            <li><strong>Get me to the movies</strong> — free cinema seat finder across 73 countries, on one Cloudflare Worker, with an open MCP server for Claude and ChatGPT</li>
             <li><strong>Consulting</strong> — selective technical advisory and architecture work for boutique clients</li>
             <li>Maintained continuous operation since 2002, with intensive consultancy years 2002–2016 before transitioning to concurrent product+leadership work</li>
           </ul>
@@ -159,7 +160,7 @@ layout: default
         <div class="section-label">Flagship builds</div>
         <h2 class="section-title">Selected work</h2>
       </div>
-      <div class="section-meta">Five deep builds</div>
+      <div class="section-meta">Six deep builds</div>
     </div>
 
     <div class="work-grid">
@@ -211,11 +212,14 @@ layout: default
           <span class="work-card__kicker">Flagship SaaS · my own product</span>
         </div>
         <div class="work-card__body">
-          <p>Modern multi-tenant check-in platform for dance studios, gyms, and martial-arts schools. PIN pad, NFC tap, QR kiosk check-in, pass management, Square payments, real-time analytics, GDPR-ready from day one. Shipped and running real customers.</p>
+          <p>Class bookings, passes, payments and check-in for dance studios, gyms and anyone who runs classes. Students book and pay on their phone, then check themselves in on the studio's iPad by PIN, QR or NFC. One flat price, open to studios in Australia, New Zealand, Canada, the US, the UK and Ireland. Shipped and running real customers.</p>
           <ul>
-            <li><strong>Architecture</strong> Next.js 16 + React 19 on Cloudflare Workers via OpenNext; Supabase Postgres with row-level security per tenant</li>
-            <li><strong>Payments</strong> Square integration — cards-on-file, auto-renew, PCI-safe tokenisation via Supabase Vault</li>
-            <li><strong>Testing</strong> 800+ tests across Vitest and Playwright</li>
+            <li><strong>Ask it anything</strong> a read-only MCP server for Claude and ChatGPT: who's lapsed, how the month went. It can't change or charge, and never sees contact or health details</li>
+            <li><strong>Architecture</strong> Next.js 16 + React 19 on Cloudflare Workers via OpenNext; Supabase Postgres with row-level security per tenant, read from the signed token</li>
+            <li><strong>Payments</strong> each studio's own Square or Stripe account: Apple Pay, Google Pay, card readers and memberships that renew themselves</li>
+            <li><strong>Bringing students back</strong> receipts and reminders by email or text, weekly booking nudges, and opt-ins that flow to Brevo or Mailchimp</li>
+            <li><strong>Built to embed</strong> live timetable and price widgets for WordPress, Squarespace, Wix or any site</li>
+            <li><strong>Testing</strong> every route tried as every role, and with another studio's records, across Vitest and Playwright</li>
           </ul>
         </div>
         <aside class="work-card__aside">
@@ -226,13 +230,53 @@ layout: default
             <span class="stack-badge">CF Workers</span>
             <span class="stack-badge">Supabase</span>
             <span class="stack-badge">Square</span>
+            <span class="stack-badge">Stripe</span>
+            <span class="stack-badge">MCP</span>
             <span class="stack-badge">Tailwind 4</span>
             <span class="stack-badge">Playwright</span>
           </div>
           <div class="work-card__aside-label">Links</div>
           <div class="work-card__links">
             <a href="https://sessionhq.org" target="_blank" rel="noopener" class="work-card__link">{% include icon.html name="globe" %}sessionhq.org</a>
-            <a href="https://zackdesign.biz/sessionhq-launch/" target="_blank" rel="noopener" class="work-card__link">{% include icon.html name="book" %}Launch story</a>
+            <a href="https://zackdesign.biz/sessionhq/" target="_blank" rel="noopener" class="work-card__link">{% include icon.html name="book" %}What it does</a>
+          </div>
+        </aside>
+      </article>
+
+      <!-- Get me to the movies -->
+      <article class="work-card">
+        <div class="work-card__id">
+          <span class="work-card__id-label">2026 · Zack Design</span>
+          <h3 class="work-card__title">Get me to the movies</h3>
+          <span class="work-card__kicker">The best cinema seats near you, in 73 countries</span>
+        </div>
+        <div class="work-card__body">
+          <p>A free site that picks the cinema, the time and the best seats together, then sends you to the cinema to book. It reads more than 2,000 cinemas' public listings and, where they show one, scores every free group of seats on the map. No ads, no account needed.</p>
+          <ul>
+            <li><strong>Architecture</strong> one Cloudflare Worker, no framework; listings in R2, reviews and plans in D1, passkey accounts in a Durable Object</li>
+            <li><strong>Types from real answers</strong> code generation for the cinemas' data, so a changed format raises an alert and the type checker points at the line to fix</li>
+            <li><strong>Asked from nearby</strong> relay Workers in 28 cities, for cinema sites that only answer their own country</li>
+            <li><strong>Open MCP server</strong> Claude and ChatGPT can find films, times and seats, with no key</li>
+            <li><strong>For going together</strong> friends vote on a time, and it finds seats for however many are in</li>
+          </ul>
+        </div>
+        <aside class="work-card__aside">
+          <div class="work-card__aside-label">Stack</div>
+          <div class="work-card__stack">
+            <span class="stack-badge">TypeScript</span>
+            <span class="stack-badge">CF Workers</span>
+            <span class="stack-badge">R2</span>
+            <span class="stack-badge">D1</span>
+            <span class="stack-badge">Durable Objects</span>
+            <span class="stack-badge">MCP</span>
+            <span class="stack-badge">Passkeys</span>
+            <span class="stack-badge">PWA</span>
+            <span class="stack-badge">Playwright</span>
+          </div>
+          <div class="work-card__aside-label">Links</div>
+          <div class="work-card__links">
+            <a href="https://getmetothemovies.com" target="_blank" rel="noopener" class="work-card__link">{% include icon.html name="globe" %}getmetothemovies.com</a>
+            <a href="https://zackdesign.biz/getmetothemovies/" target="_blank" rel="noopener" class="work-card__link">{% include icon.html name="book" %}What it does</a>
           </div>
         </aside>
       </article>
